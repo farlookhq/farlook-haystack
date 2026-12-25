@@ -10,10 +10,10 @@
 
 ## Install
 
-Install the release in a Python 3.12+ environment:
+Install [the package from PyPI](https://pypi.org/project/farlook-haystack/) in a Python 3.12+ environment:
 
 ```bash
-python -m pip install https://github.com/farlookhq/farlook-haystack/releases/download/v0.1.0/farlook_haystack-0.1.0-py3-none-any.whl
+python -m pip install farlook-haystack
 ```
 
 For the example, set `FARLOOK_API_KEY` in your

@@ -1,29 +1,28 @@
 <p align="center">
-  <a href="https://farlook.dev"><img src="banner.png" width="100%" alt="Farlook for Haystack"></a>
+  <a href="https://farlook.dev"><img src="https://raw.githubusercontent.com/farlookhq/farlook-haystack/master/banner.png" width="100%" alt="Farlook for Haystack"></a>
 </p>
 
 <p align="center">Turn search results into Haystack documents and keep the source URL with each excerpt.</p>
 
 <p align="center">
-  <strong>Python 3.12+</strong> &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#try-it">Example</a> &nbsp;·&nbsp; <a href="#web-tools">Web tools</a> &nbsp;·&nbsp; <a href="https://farlook.dev/docs">API docs</a> &nbsp;·&nbsp; <a href="https://farlook.dev/dashboard/keys">API keys</a>
+  <strong>Python 3.12+</strong> &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#try-it">Example</a> &nbsp;·&nbsp; <a href="#web-tools">Web tools</a> &nbsp;·&nbsp; <a href="https://github.com/farlookhq/farlook-haystack/blob/master/API.md">21 operations</a> &nbsp;·&nbsp; <a href="https://farlook.dev/docs">API docs</a> &nbsp;·&nbsp; <a href="https://farlook.dev/dashboard/keys">API keys</a>
 </p>
 
 ## Install
 
-The package includes four Haystack pipeline components. From a checkout, use a fresh Python 3.12+ environment:
+Install the release in a Python 3.12+ environment:
 
 ```bash
-python -m pip install .
-python -m unittest
+python -m pip install https://github.com/farlookhq/farlook-haystack/releases/download/v0.1.0/farlook_haystack-0.1.0-py3-none-any.whl
 ```
 
-The tests use a mock client. For the example, set `FARLOOK_API_KEY` in your
+For the example, set `FARLOOK_API_KEY` in your
 environment to a [workspace key](https://farlook.dev/dashboard/keys) with
 `search` and `extract` access. Live requests use workspace credits.
 
 ## Try it
 
-Run `python example.py` or use the code below. Both work without a language model.
+This example runs without a language model.
 
 ```python
 from haystack import Pipeline
@@ -37,6 +36,8 @@ if docs:
 ```
 
 ## Web tools
+
+Use `farlook_haystack_api` for [all 21 operations](https://github.com/farlookhq/farlook-haystack/blob/master/API.md). Connect `FarlookMap` to a pipeline and pass its job ID to `FarlookJob`. The compact interface below keeps responses short.
 
 | Tool | Returns | Scope |
 | :--- | :--- | :--- |
@@ -62,6 +63,13 @@ print(FarlookTimeline().run(url)["captures"])
 docs = FarlookCompare().run(url, "2026-12-01", "2026-12-24")["documents"]
 print(docs[0].meta, docs[0].content[:500])
 ```
+
+<details>
+<summary><strong>Developer setup and tests</strong></summary>
+
+Run `python -m unittest` in the installed environment. Tests mock HTTP and need no live key.
+
+</details>
 
 <details>
 <summary><strong>Troubleshooting and privacy</strong></summary>

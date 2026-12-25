@@ -8,14 +8,15 @@ version = "0.1.0"
 description = "Farlook web search and extraction for Haystack"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = ["farlook-sdk>=0.2,<0.3", "haystack-ai>=3.6,<4"]
+dependencies = ["httpx>=0.28,<1", "farlook-sdk>=0.2,<0.3", "haystack-ai>=3.6,<4"]
 
 authors = [{name = "Farlook"}]
 keywords = ["farlook", "haystack", "web-search", "markdown", "web-archive"]
 
 [project.urls]
 Homepage = "https://farlook.dev"
-Documentation = "https://farlook.dev/docs/sdks"
+Repository = "https://github.com/farlookhq/farlook-haystack"
+Documentation = "https://github.com/farlookhq/farlook-haystack/blob/master/API.md"
 
 [tool.setuptools]
-py-modules = ["farlook_haystack"]
+py-modules = ["farlook_haystack_api", "farlook_haystack"]

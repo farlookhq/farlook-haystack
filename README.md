@@ -5,7 +5,7 @@
 <p align="center">Turn search results into Haystack documents and keep the source URL with each excerpt.</p>
 
 <p align="center">
-  <strong>Python 3.12+</strong> &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#try-it">Example</a> &nbsp;·&nbsp; <a href="#web-tools">Web tools</a> &nbsp;·&nbsp; <a href="https://github.com/farlookhq/farlook-haystack/blob/master/API.md">21 operations</a> &nbsp;·&nbsp; <a href="https://farlook.dev/docs">API docs</a> &nbsp;·&nbsp; <a href="https://farlook.dev/dashboard/keys">API keys</a>
+  <strong>Python 3.12+</strong> &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#try-it">Example</a> &nbsp;·&nbsp; <a href="#web-tools">Web tools</a> &nbsp;·&nbsp; <a href="https://github.com/farlookhq/farlook-haystack/blob/master/API.md">27 operations</a> &nbsp;·&nbsp; <a href="https://farlook.dev/docs">API docs</a> &nbsp;·&nbsp; <a href="https://farlook.dev/dashboard/keys">API keys</a>
 </p>
 
 ## Install
@@ -37,7 +37,7 @@ if docs:
 
 ## Web tools
 
-Use `farlook_haystack_api` for [all 21 operations](https://github.com/farlookhq/farlook-haystack/blob/master/API.md). Connect `FarlookMap` to a pipeline and pass its job ID to `FarlookJob`. The compact interface below keeps responses short.
+Use `farlook_haystack_api` for [all 27 operations](https://github.com/farlookhq/farlook-haystack/blob/master/API.md). Connect `FarlookMap` to a pipeline and pass its job ID to `FarlookJob`. The compact interface below keeps responses short.
 
 | Tool | Returns | Scope |
 | :--- | :--- | :--- |

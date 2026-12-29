@@ -56,6 +56,12 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
                 "register_webhook": "FarlookRegisterWebhook",
                 "webhook_status": "FarlookWebhookStatus",
                 "auth_status": "FarlookAuthStatus",
+                "data_categories": "FarlookDataCategories",
+                "data_platforms": "FarlookDataPlatforms",
+                "data_methods": "FarlookDataMethods",
+                "data_platform": "FarlookDataPlatform",
+                "data_method": "FarlookDataMethod",
+                "data_call": "FarlookDataCall",
                 "usage": "FarlookUsage",
                 "logs": "FarlookLogs",
                 "create_monitor": "FarlookCreateMonitor",
@@ -67,7 +73,7 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
                 "rewind": "FarlookRewind",
             }.items()
         }
-        self.assertEqual(len(CASES), 21)
+        self.assertEqual(len(CASES), 27)
         for k, case in CASES.items():
             with self.subTest(operation=k):
                 args = case["args"]
@@ -81,7 +87,7 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
                 result = pipeline.run({"web": args})["web"]["result"]
                 self.assertEqual(result, {"marker": k})
                 check(self, send.call_args, case)
-        self.assertEqual(send.call_count, 21)
+        self.assertEqual(send.call_count, 27)
 
     @patch.dict("os.environ", FARLOOK_API_KEY="test")
     @patch("httpx.request")
@@ -108,6 +114,8 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
         for key, args in [
             ("batch_extract", {"urls": [url, url]}),
             ("job", {"job_id": "../usage"}),
+            ("data_method", {"platform": "../usage", "method": "item"}),
+            ("data_call", {"platform": "store", "method": "item", "params_json": "[]"}),
             ("create_monitor", {"url": url, "interval_seconds": 60, "confirm": True}),
             ("get_monitor", {"monitor_id": "wrong"}),
             ("logs", {"cursor": "0"}),
